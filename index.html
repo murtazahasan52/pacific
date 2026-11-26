@@ -86,36 +86,10 @@ section{padding:110px 0}
 .nav.solid .burger{color:var(--navy)}
 .burger svg{width:24px;height:24px;margin:auto}
 
-/* ---------- Hero ---------- */
-.hero{position:relative;min-height:100svh;color:#fff;overflow:hidden;background:radial-gradient(120% 90% at 85% 20%,#2c4a78 0%,var(--navy) 45%,#0f1828 100%);display:flex;align-items:center;padding:120px 0 70px}
-.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(90deg,#000 0%,transparent 70%);-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 70%)}
-.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
-.hero-sun{width:120px;margin-bottom:14px;opacity:.95}
-.hero .eyebrow{color:var(--gold-l);letter-spacing:.28em}
-.hero h1{font-family:"Italiana",serif;font-size:clamp(3.2rem,8.2vw,7.4rem);line-height:.92;letter-spacing:.06em;margin:18px 0 22px}
-.hero h1 span{display:block}
-.hero h1 span:last-child{color:var(--gold-l)}
-.hero p.tag{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(1.2rem,2vw,1.55rem);max-width:520px;color:rgba(255,255,255,.88);line-height:1.45}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.hero-facts{display:flex;gap:0;margin-top:44px;border-top:1px solid rgba(255,255,255,.14);max-width:540px}
-.hero-facts div{flex:1;padding:18px 16px 0 0}
-.hero-facts b{display:block;font-family:"Italiana",serif;font-weight:400;font-size:1.9rem;color:#fff;line-height:1}
-.hero-facts span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
-.hero-visual{position:relative;justify-self:end;width:min(100%,500px)}
-.hero-arch{position:relative;border-radius:260px 260px 26px 26px;overflow:hidden;aspect-ratio:4/5.2;box-shadow:0 50px 90px -30px rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.18)}
-.hero-arch img{width:100%;height:100%;object-fit:cover;object-position:center 30%;transform:scale(1.1);animation:heroZoom 16s var(--ease) forwards}
-@keyframes heroZoom{to{transform:scale(1)}}
-.hero-ring{position:absolute;inset:-18px -18px auto -18px;height:calc(100% + 36px);border:1px solid rgba(216,185,131,.45);border-radius:280px 280px 34px 34px;pointer-events:none}
-.hero-card{position:absolute;left:-48px;bottom:56px;background:var(--paper);color:var(--ink);border-radius:18px;padding:16px 20px;box-shadow:0 24px 50px -20px rgba(0,0,0,.55);display:flex;gap:14px;align-items:center}
-.hero-card img{width:46px}
-.hero-card b{display:block;font-family:"Italiana",serif;font-size:1.5rem;color:var(--navy);line-height:1}
-.hero-card span{font-size:.76rem;color:var(--muted)}
-.hero-pill{position:absolute;right:-14px;top:70px;background:var(--gold);color:#fff;border-radius:999px;padding:10px 16px;font-size:.78rem;font-weight:700;letter-spacing:.06em;box-shadow:0 16px 30px -12px rgba(180,140,82,.9)}
-
-@keyframes heroZoom{to{transform:scale(1)}}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .reveal-up{opacity:0;transform:translateY(30px);animation:up 1.1s var(--ease) forwards}
 @keyframes up{to{opacity:1;transform:none}}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
 /* ---------- Stats ---------- */
 .stats{background:var(--navy);color:#fff;padding:0}
 .stats .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
@@ -379,6 +353,351 @@ footer .brand{color:#fff}
 .drawer.open{display:flex;animation:fade .3s}
 .drawer a{font-family:"Italiana",serif;font-size:2.4rem;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)}
 .drawer .m-close{background:rgba(255,255,255,.1);color:#fff}
+
+/* =====================================================================
+   IMMERSIVE EXPERIENCE  (tower → floor → 3D plan → room)
+   ===================================================================== */
+@property --rx{syntax:"<angle>";inherits:true;initial-value:54deg}
+@property --rz{syntax:"<angle>";inherits:true;initial-value:-56deg}
+@property --ps{syntax:"<number>";inherits:true;initial-value:1}
+.xp{--sr:max(96px,calc((100vw - 1320px)/2));--sl:max(28px,calc((100vw - 1320px)/2));--night:#08111f;--glass:rgba(9,17,33,.74);--gl:rgba(255,255,255,.13);--hdr:96px;
+  position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--night);color:#fff;isolation:isolate;user-select:none;-webkit-user-select:none}
+.xp-bg{position:absolute;inset:-40px;background:url(assets/elevation-blur.jpg) center 40%/cover;filter:brightness(.42) saturate(1.4) hue-rotate(-8deg) blur(18px);transition:filter 1.2s}
+.xp-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 35%,rgba(40,90,190,.35),transparent 70%),linear-gradient(180deg,rgba(12,30,70,.55),rgba(5,10,22,.85))}
+.xp.day .xp-bg{filter:brightness(.95) saturate(1.05) blur(18px)}
+.xp.day .xp-bg::after{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(10,20,40,.35))}
+
+/* world = the tower image + overlays, moved by a camera transform */
+.xp-world{position:absolute;left:0;top:0;width:788px;height:1116px;transform-origin:0 0;will-change:transform;transition:transform 1.35s cubic-bezier(.66,0,.2,1)}
+.xp-world.instant{transition:none}
+.xp-world .layer{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 100%);mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.el-base{filter:brightness(.5) saturate(1.3) contrast(1.08) hue-rotate(-6deg);transition:filter 1.2s}
+.el-tint{background:linear-gradient(180deg,rgba(40,90,200,.55) 0%,rgba(20,50,120,.35) 45%,rgba(5,12,30,.55) 100%);mix-blend-mode:multiply;transition:opacity 1.2s}
+.el-lit{filter:brightness(1.02) saturate(1.12) sepia(.22) contrast(.98);clip-path:inset(100% 0 0 0);transition:clip-path .55s cubic-bezier(.4,0,.2,1)}
+.el-glow{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;transition:opacity 1.2s}
+.el-glow rect{animation:flick 7s infinite}
+@keyframes flick{0%,92%,100%{opacity:1}94%{opacity:.55}96%{opacity:.9}}
+.xp.day .el-base{filter:none}
+.xp.day .el-tint,.xp.day .el-glow{opacity:0}
+.xp.day .el-lit{filter:brightness(1.06) sepia(.35) saturate(1.3)}
+.el-hit{position:absolute;inset:0;width:100%;height:100%}
+.fband{fill:transparent;cursor:pointer}
+.fline{fill:none;stroke:var(--gold-l);stroke-width:1.4;opacity:0;transition:opacity .35s;vector-effect:non-scaling-stroke;pointer-events:none}
+.fline.on{opacity:1}
+.dim{fill:#050a16;opacity:0;transition:opacity .8s;pointer-events:none}
+.xp[data-scene=floor] .dim{opacity:.62}
+.xp[data-scene=floor] .fband{pointer-events:none}
+.uband{fill:transparent;cursor:pointer;pointer-events:none}
+.xp[data-scene=floor] .uband.cur{pointer-events:auto}
+.uline{fill:rgba(216,185,131,.10);stroke:var(--gold-l);stroke-width:1.6;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .3s;pointer-events:none}
+.uline.on{opacity:1}
+.utag{position:absolute;transform:translate(-50%,-100%);font-size:calc(12px / var(--k,1));white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .5s .5s}
+.xp[data-scene=floor] .utag.cur{opacity:1}
+.utag span{display:block;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--gl);border-radius:calc(10px / var(--k,1));padding:calc(7px / var(--k,1)) calc(12px / var(--k,1));letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.utag span b{display:block;font-family:"Cormorant Garamond",serif;font-size:1.5em;letter-spacing:.02em;text-transform:none;font-weight:600;color:var(--gold-l)}
+.utag::after{content:"";display:block;width:1px;height:calc(26px / var(--k,1));background:var(--gold-l);margin:0 auto}
+
+.xp-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(3,7,16,.55) 100%),linear-gradient(180deg,rgba(3,7,16,.55) 0,transparent 18%,transparent 82%,rgba(3,7,16,.6) 100%)}
+
+/* shared UI bits */
+.xp .ui{transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.xp:not([data-scene=tower]) .tower-ui{opacity:0;pointer-events:none;transform:translateY(12px)}
+.xp-eyebrow{font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold-l);font-weight:700}
+.glass{background:var(--glass);backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);border:1px solid var(--gl);border-radius:20px}
+.xbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:999px;font-weight:700;font-size:.84rem;letter-spacing:.02em;transition:transform .25s,background .25s,border-color .25s;cursor:pointer}
+.xbtn svg{width:16px;height:16px;flex:none}
+.xbtn:hover{transform:translateY(-2px)}
+.xbtn.line{border:1px solid rgba(255,255,255,.3);color:#fff}
+.xbtn.line:hover{border-color:var(--gold-l);color:var(--gold-l)}
+.xbtn.gold{background:var(--gold);color:#fff}
+.xbtn.wa{background:var(--wa);color:#fff}
+.xbtn.white{background:#fff;color:var(--navy)}
+.xbtn.sm{padding:9px 14px;font-size:.78rem}
+
+/* tower scene UI */
+.xp-intro{position:absolute;left:var(--sl);top:50%;transform:translateY(-46%);width:min(360px,30vw);z-index:4}
+.xp-intro h1{font-family:"Italiana",serif;font-weight:400;font-size:clamp(3rem,5.6vw,5.4rem);line-height:.92;letter-spacing:.05em;margin:14px 0 16px}
+.xp-intro h1 span{display:block}.xp-intro h1 span+span{color:var(--gold-l)}
+.xp-intro p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.25rem;color:rgba(255,255,255,.82);line-height:1.45}
+.xp-intro .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.xp-facts{display:flex;gap:26px;margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.15)}
+.xp-facts b{display:block;font-family:"Italiana",serif;font-weight:400;font-size:1.7rem;line-height:1}
+.xp-facts span{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.xp-index{position:absolute;right:var(--sr);top:50%;transform:translateY(-50%);list-style:none;z-index:4;display:flex;flex-direction:column;gap:2px}
+.xp-index button{display:flex;align-items:center;gap:12px;width:100%;padding:7px 4px;color:rgba(255,255,255,.55);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;transition:color .25s}
+.xp-index button i{width:22px;height:1px;background:currentColor;transition:width .3s}
+.xp-index button b{font-family:"Italiana",serif;font-weight:400;font-size:1.35rem;letter-spacing:.04em;min-width:30px}
+.xp-index button.on,.xp-index button:hover{color:var(--gold-l)}
+.xp-index button.on i,.xp-index button:hover i{width:44px}
+.xp-index .lbl{font-size:.62rem;letter-spacing:.24em;color:rgba(255,255,255,.4);margin-bottom:8px;padding-left:4px}
+.xp-hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:10px;padding:10px 18px;font-size:.78rem;letter-spacing:.08em;white-space:nowrap}
+.xp-hint i{width:8px;height:8px;border-radius:50%;background:var(--gold-l);animation:pulse 1.8s infinite}
+.xp-mode{position:absolute;right:var(--sr);bottom:28px;z-index:6;display:flex;padding:4px;border-radius:999px}
+.xp-mode button{padding:8px 14px;border-radius:999px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.7);display:flex;gap:6px;align-items:center}
+.xp-mode button svg{width:14px;height:14px}
+.xp-mode button.on{background:#fff;color:var(--navy)}
+.xp-scroll{position:absolute;left:var(--sl);bottom:30px;z-index:4;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.55);display:flex;align-items:center;gap:10px}
+.xp-scroll::before{content:"";width:1px;height:34px;background:linear-gradient(var(--gold-l),transparent)}
+
+/* hover tooltip */
+.xp-tip{position:absolute;z-index:8;pointer-events:none;display:flex;align-items:stretch;gap:0;opacity:0;transform:translate(18px,-50%) scale(.96);transition:opacity .2s,transform .2s;border-radius:14px;overflow:hidden;min-width:260px}
+.xp-tip.on{opacity:1;transform:translate(22px,-50%) scale(1)}
+.xp-tip .tf{padding:12px 16px;border-right:1px solid var(--gl);text-align:center;display:flex;flex-direction:column;justify-content:center}
+.xp-tip .tf small{font-size:.58rem;letter-spacing:.26em;color:rgba(255,255,255,.6)}
+.xp-tip .tf b{font-family:"Italiana",serif;font-weight:400;font-size:2.1rem;line-height:1}
+.xp-tip .tb{padding:12px 16px}
+.xp-tip .tb b{display:block;font-family:"Cormorant Garamond",serif;font-size:1.25rem;font-weight:600}
+.xp-tip .tb span{display:block;font-size:.76rem;color:rgba(255,255,255,.72)}
+.xp-tip .tb em{display:inline-block;margin-top:8px;font-style:normal;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;border:1px solid rgba(216,185,131,.55);color:var(--gold-l);padding:4px 8px;border-radius:4px}
+
+/* breadcrumb */
+.xp-crumbs{position:absolute;left:var(--sl);top:var(--hdr);z-index:9;display:flex;align-items:center;gap:4px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:6px 8px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .5s}
+.xp:not([data-scene=tower]) .xp-crumbs{opacity:1;pointer-events:auto}
+.xp-crumbs button{padding:5px 10px;border-radius:999px;color:rgba(255,255,255,.65)}
+.xp-crumbs button:hover{color:#fff;background:rgba(255,255,255,.08)}
+.xp-crumbs button:last-child{color:var(--gold-l)}
+.xp-crumbs em{opacity:.35;font-style:normal}
+
+/* side panels */
+.xp-panel{position:absolute;z-index:7;right:var(--sr);top:calc(var(--hdr) + 4px);bottom:28px;width:380px;padding:26px 24px;overflow:auto;opacity:0;pointer-events:none;transform:translateX(30px);transition:opacity .55s,transform .7s cubic-bezier(.2,.7,.2,1);scrollbar-width:thin}
+.xp-panel.show{opacity:1;pointer-events:auto;transform:none;transition-delay:.35s}
+.xp-panel h2{font-family:"Italiana",serif;font-weight:400;font-size:2.5rem;line-height:1.02;margin:8px 0 8px}
+.xp-panel p.d{font-size:.86rem;color:rgba(255,255,255,.7);line-height:1.55}
+.fp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.fp-num small{display:block;font-size:.62rem;letter-spacing:.3em;color:rgba(255,255,255,.55)}
+.fp-num b{font-family:"Italiana",serif;font-weight:400;font-size:4.2rem;line-height:.9}
+.fp-arrows{display:flex;gap:6px}
+.fp-arrows button{width:40px;height:40px;border-radius:50%;border:1px solid var(--gl);display:grid;place-items:center;color:#fff}
+.fp-arrows button:disabled{opacity:.25;cursor:default}
+.fp-arrows button:not(:disabled):hover{border-color:var(--gold-l);color:var(--gold-l)}
+.fp-arrows svg{width:16px;height:16px}
+.homes{display:grid;gap:10px;margin:18px 0}
+.home{display:grid;grid-template-columns:62px 1fr auto;gap:14px;align-items:center;text-align:left;padding:12px;border-radius:16px;border:1px solid var(--gl);background:rgba(255,255,255,.04);transition:border-color .25s,background .25s;width:100%;color:#fff}
+.home:hover,.home.on{border-color:rgba(216,185,131,.7);background:rgba(216,185,131,.08)}
+.home .th{width:62px;height:62px;border-radius:10px;background:#f4f0e8 center/contain no-repeat;background-origin:content-box;padding:4px}
+.home em{display:block;font-style:normal;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-l);font-weight:700}
+.home b{display:block;font-family:"Cormorant Garamond",serif;font-size:1.3rem;font-weight:600;line-height:1.15}
+.home span{font-size:.74rem;color:rgba(255,255,255,.62)}
+.home svg{width:18px;height:18px;color:var(--gold-l)}
+.p-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.p-acts .wide{grid-column:span 2}
+.p-back{margin-top:14px;width:100%;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.7);padding:12px;border-radius:999px;border:1px solid var(--gl);display:flex;align-items:center;justify-content:center;gap:8px}
+.p-back:hover{color:#fff;border-color:rgba(255,255,255,.4)}
+.p-back svg{width:14px;height:14px}
+
+/* plan scene */
+.xp-plan{position:absolute;inset:0;z-index:6;opacity:0;pointer-events:none;transition:opacity .7s;background:radial-gradient(80% 70% at 38% 50%,#1e355c 0%,#0f1d35 50%,#070e1c 100%)}
+.xp-plan::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(70% 70% at 40% 50%,#000,transparent);mask-image:radial-gradient(70% 70% at 40% 50%,#000,transparent)}
+.xp[data-scene=plan] .xp-plan{opacity:1;pointer-events:auto}
+.plan-stage{position:absolute;left:0;top:0;bottom:0;right:calc(var(--sr) + 400px);perspective:2400px;perspective-origin:50% 40%;display:grid;place-items:center}
+.plan3d{--ax:0deg;--az:0deg;position:relative;transform-style:preserve-3d;transform:scale(calc(var(--ps) * .94)) rotateX(calc(var(--rx) + var(--ax))) rotateZ(calc(var(--rz) + var(--az)));transition:--rx 1.3s cubic-bezier(.6,0,.2,1),--rz 1.3s cubic-bezier(.6,0,.2,1),--ps 1.3s cubic-bezier(.6,0,.2,1),opacity .8s;opacity:0}
+.xp[data-scene=plan] .plan3d.ready{opacity:1}
+.plan3d .slab{position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.plan3d .pimg{position:absolute;inset:0;width:100%;height:100%;transform:translateZ(1px)}
+.plan3d .shadow{position:absolute;inset:6%;background:rgba(0,0,0,.75);filter:blur(34px);transform:translateZ(-90px)}
+.hs{position:absolute;width:0;height:0;transform-style:preserve-3d;transform:translateZ(2px)}
+.hs button{position:absolute;left:0;top:0;transform:translate(-50%,-50%) rotateZ(calc(-1 * (var(--rz) + var(--az)))) rotateX(calc(-1 * (var(--rx) + var(--ax)))) scale(calc(1 / var(--ps)));transform-origin:50% 50%;display:flex;align-items:center;gap:0;cursor:pointer}
+.hs .dot{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;box-shadow:0 0 0 0 rgba(255,255,255,.6),0 6px 14px rgba(0,0,0,.35);animation:ping 2.4s infinite}
+.hs .dot::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.hs.ph .dot::after{background:var(--gold)}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55),0 6px 14px rgba(0,0,0,.35)}70%{box-shadow:0 0 0 14px rgba(255,255,255,0),0 6px 14px rgba(0,0,0,.35)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0),0 6px 14px rgba(0,0,0,.35)}}
+.hs .lab{position:absolute;left:30px;top:50%;transform:translateY(-50%) translateX(-6px);white-space:nowrap;background:var(--navy);color:#fff;border-radius:8px;padding:6px 10px;font-size:.74rem;font-weight:700;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
+.hs .lab small{display:block;font-weight:500;color:var(--gold-l);font-size:.68rem}
+.hs:hover .lab,.hs.on .lab{opacity:1;transform:translateY(-50%)}
+.hs.on .dot{background:var(--gold-l)}
+.plan-tools{position:absolute;left:var(--sl);bottom:28px;z-index:7;display:flex;gap:4px;padding:4px;border-radius:999px}
+.plan-tools button{padding:9px 14px;border-radius:999px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:6px}
+.plan-tools button svg{width:14px;height:14px}
+.plan-tools button.on{background:#fff;color:var(--navy)}
+.plan-tools button:not(.on):hover{color:#fff}
+.pp-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--gl);border-bottom:1px solid var(--gl);margin:16px 0}
+.pp-stats div{padding:12px 0 12px 12px;border-left:1px solid var(--gl)}
+.pp-stats div:first-child{border-left:0;padding-left:0}
+.pp-stats b{display:block;font-family:"Italiana",serif;font-weight:400;font-size:1.9rem;line-height:1}
+.pp-stats span{font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.pp-rooms{list-style:none;margin:12px 0 16px}
+.pp-rooms li button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 6px;border-bottom:1px solid rgba(255,255,255,.08);font-size:.86rem;color:rgba(255,255,255,.88);text-align:left;border-radius:6px;transition:background .2s}
+.pp-rooms li button:hover,.pp-rooms li button.on{background:rgba(255,255,255,.06)}
+.pp-rooms i{width:8px;height:8px;border-radius:50%;background:var(--blue);flex:none}
+.pp-rooms .ph i{background:var(--gold-l)}
+.pp-rooms span{flex:1}
+.pp-rooms small{color:rgba(255,255,255,.5);font-variant-numeric:tabular-nums}
+.pp-rooms svg{width:14px;height:14px;color:var(--gold-l);margin-left:2px}
+.pp-legend{display:flex;gap:16px;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.pp-legend span{display:flex;align-items:center;gap:6px}
+.pp-legend i{width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.pp-legend span:first-child i{background:var(--gold-l)}
+
+/* room scene */
+.xp-room{position:absolute;inset:0;z-index:8;opacity:0;pointer-events:none;transition:opacity .8s;background:#000}
+.xp[data-scene=room] .xp-room{opacity:1;pointer-events:auto}
+.xp-room .rimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:opacity .7s}
+.xp-room .rimg.go{animation:kb 16s ease-out forwards}
+@keyframes kb{from{transform:scale(1.14)}to{transform:scale(1)}}
+.xp-room::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,transparent 22%,transparent 55%,rgba(0,0,0,.78) 100%)}
+.room-cap{position:absolute;z-index:2;left:var(--sl);bottom:34px;max-width:560px}
+.room-cap .xp-eyebrow{display:block;margin-bottom:8px}
+.room-cap h3{font-family:"Italiana",serif;font-weight:400;font-size:clamp(2.4rem,5vw,4.2rem);line-height:1}
+.room-cap p{color:rgba(255,255,255,.8);margin-top:8px;font-size:.95rem}
+.room-cap small{display:block;margin-top:10px;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.room-nav{position:absolute;z-index:2;right:var(--sr);bottom:34px;display:flex;gap:8px;align-items:center}
+.room-nav .rn{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;color:#fff}
+.room-nav .rn:hover{border-color:var(--gold-l);color:var(--gold-l)}
+.room-nav .rn svg{width:18px;height:18px}
+.room-dots{display:flex;gap:6px;margin-right:8px}
+.room-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35)}
+.room-dots i.on{background:var(--gold-l);width:22px;border-radius:4px}
+
+/* ---------- responsive (experience) ---------- */
+@media (max-width:1100px){
+  .xp-intro{width:300px}
+  .xp-panel{width:340px}
+}
+@media (max-width:760px){
+  .xp{--hdr:70px;height:calc(100svh - 56px);min-height:520px}
+  .xp-intro{left:16px;right:16px;top:74px;transform:none;width:auto}
+  .xp-intro .xp-eyebrow{font-size:.6rem;letter-spacing:.26em}
+  .xp-intro h1{font-size:2.6rem;margin:6px 0 0;display:flex;gap:10px}
+  .xp-intro h1 span{display:inline}
+  .xp-intro p,.xp-intro .acts,.xp-facts{display:none}
+  .xp-index,.xp-scroll{display:none}
+  .xp-hint{bottom:14px;font-size:.72rem;padding:9px 14px}
+  .xp-mode{display:none}
+  .room-nav .xbtn.line{padding:9px 13px;white-space:nowrap}
+  .room-nav .hide-s,.room-dots{display:none}
+  .room-nav .xbtn.wa{padding:9px 12px}
+  .utag span{padding:calc(5px / var(--k,1)) calc(9px / var(--k,1))}
+  .xp-crumbs{left:12px;right:12px;top:66px;font-size:.6rem;letter-spacing:.1em;overflow-x:auto;scrollbar-width:none}
+  .xp-crumbs button{padding:5px 7px;white-space:nowrap}
+  .xp-panel{left:0;right:0;bottom:0;top:auto;width:auto;max-height:48%;border-radius:22px 22px 0 0;padding:18px 18px 20px;transform:translateY(40px);border-bottom:0}
+  .xp-panel.tall{max-height:52%}
+  .xp-panel h2{font-size:1.9rem}
+  .fp-num b{font-size:3rem}
+  .homes{margin:12px 0}
+  .home{grid-template-columns:52px 1fr auto;padding:10px}
+  .home .th{width:52px;height:52px}
+  .plan-stage{right:0;bottom:48%;top:100px}
+  .plan-tools{left:auto;right:12px;bottom:auto;top:100px;flex-direction:column}
+  .plan-tools button{padding:7px 11px;font-size:.62rem}
+  .pp-stats b{font-size:1.5rem}
+  .room-cap{left:16px;right:16px;bottom:84px}
+  .room-cap h3{font-size:2.4rem}
+  .room-nav{left:16px;right:16px;bottom:22px;justify-content:space-between}
+  .xp-tip{display:none}
+}
+
+
+/* ===== LIGHT THEME LAYER (ivory glass, navy text, gold accents) ===== */
+.xp .glass{background:rgba(251,250,246,.9);color:var(--navy);border-color:rgba(27,42,68,.1);box-shadow:0 24px 60px -28px rgba(8,17,31,.5)}
+.xp .glass .xp-eyebrow{color:var(--gold)}
+.xp-panel h2,.fp-num b{color:var(--navy)}
+.xp-panel p.d{color:var(--muted)}
+.fp-num small{color:var(--olive-d)}
+.fp-arrows button{border-color:var(--line);color:var(--navy);background:#fff}
+.fp-arrows button:not(:disabled):hover{border-color:var(--gold);color:var(--gold)}
+.home{background:#fff;border-color:var(--line);color:var(--navy);box-shadow:0 6px 18px -14px rgba(27,42,68,.5)}
+.home:hover,.home.on{border-color:var(--gold);background:#fffaf0}
+.home em{color:var(--gold)} .home b{color:var(--navy)} .home span{color:var(--muted)} .home svg{color:var(--gold)}
+.home .th{background-color:#f3eee4}
+.p-back{color:var(--navy);border-color:var(--line);background:rgba(255,255,255,.6)}
+.p-back:hover{color:var(--navy);border-color:var(--navy)}
+.xp .glass .xbtn.line{color:var(--navy);border-color:var(--line);background:#fff}
+.xp .glass .xbtn.line:hover{border-color:var(--gold);color:var(--gold)}
+.xp .glass .xbtn.white{background:var(--navy);color:#fff}
+.pp-stats{border-color:var(--line)} .pp-stats div{border-color:var(--line)}
+.pp-stats b{color:var(--navy)} .pp-stats span{color:var(--muted)}
+.pp-legend,.pp-legend span{color:var(--muted)!important}
+.pp-legend span:first-child i,.pp-rooms .ph i{background:var(--gold)}
+.pp-rooms li button{color:var(--ink);border-bottom-color:var(--line)}
+.pp-rooms li button:hover,.pp-rooms li button.on{background:rgba(180,140,82,.1)}
+.pp-rooms small{color:var(--muted)} .pp-rooms svg{color:var(--gold)}
+.xp-tip .tf{border-right-color:var(--line)} .xp-tip .tf small{color:var(--olive-d)} .xp-tip .tf b{color:var(--navy)}
+.xp-tip .tb b{color:var(--navy)} .xp-tip .tb span{color:var(--muted)} .xp-tip .tb em{color:var(--gold);border-color:rgba(180,140,82,.6)}
+.xp-crumbs button{color:var(--muted)} .xp-crumbs button:hover{color:var(--navy);background:rgba(27,42,68,.06)} .xp-crumbs button:last-child{color:var(--gold)} .xp-crumbs em{color:var(--navy)}
+.plan-tools button,.xp-mode button{color:var(--navy)} .plan-tools button:not(.on):hover{color:var(--gold)}
+.plan-tools button.on,.xp-mode button.on{background:var(--navy);color:#fff}
+.xp-hint{color:var(--navy)} .xp-hint i{background:var(--gold)}
+.utag span{background:rgba(251,250,246,.92);color:var(--navy);border-color:rgba(27,42,68,.12)} .utag span b{color:var(--gold)} .utag::after{background:var(--gold)}
+/* light plan room */
+.xp-plan{background:radial-gradient(80% 75% at 40% 50%,#ffffff 0%,#f3efe6 45%,#e3dccd 100%)}
+.xp-plan::before{background-image:linear-gradient(rgba(27,42,68,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(27,42,68,.05) 1px,transparent 1px)}
+.plan3d .shadow{background:rgba(27,42,68,.45)}
+.hs .dot{background:var(--navy);box-shadow:0 0 0 0 rgba(27,42,68,.4),0 6px 14px rgba(0,0,0,.25)}
+.hs .dot::after{background:#fff} .hs.ph .dot::after{background:var(--gold-l)}
+.hs.on .dot{background:var(--gold)}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(27,42,68,.35),0 6px 14px rgba(0,0,0,.25)}70%{box-shadow:0 0 0 14px rgba(27,42,68,0),0 6px 14px rgba(0,0,0,.25)}100%{box-shadow:0 0 0 0 rgba(27,42,68,0),0 6px 14px rgba(0,0,0,.25)}}
+.pp-rooms i{background:var(--navy)} .pp-legend i{background:var(--navy)}
+/* day tower: light sky, navy type */
+.xp.day{background:#dfe8f1}
+.xp.day .xp-bg{filter:brightness(1.02) saturate(1.05) blur(18px)}
+.xp.day .xp-bg::after{background:linear-gradient(180deg,rgba(27,42,68,.32) 0,rgba(255,255,255,.18) 22%,rgba(245,242,235,.25) 70%,rgba(245,242,235,.55) 100%)}
+.xp.day .xp-vig{background:linear-gradient(180deg,rgba(8,17,31,.45) 0,transparent 16%,transparent 86%,rgba(245,242,235,.35) 100%)}
+.xp.day .xp-intro h1{color:var(--navy)} .xp.day .xp-intro h1 span+span{color:var(--gold)}
+.xp.day .xp-intro p{color:#3d4656} .xp.day .xp-intro .xp-eyebrow{color:var(--gold)}
+.xp.day .xp-facts{border-color:rgba(27,42,68,.15)} .xp.day .xp-facts b{color:var(--navy)} .xp.day .xp-facts span{color:var(--muted)}
+.xp.day .xp-intro .xbtn.line{color:var(--navy);border-color:rgba(27,42,68,.3);background:rgba(255,255,255,.5)}
+.xp.day .xp-index button{color:rgba(27,42,68,.55)} .xp.day .xp-index .lbl{color:var(--muted)}
+.xp.day .xp-index button.on,.xp.day .xp-index button:hover{color:var(--gold)}
+.xp.day .xp-scroll{color:var(--muted)}
+.xp.day .dim{fill:#f5f2eb}
+.xp.day[data-scene=floor] .dim{opacity:.72}
+
+/* ===== MOBILE POLISH ===== */
+@media (max-width:760px){
+  .xp-plan .plan-stage{top:96px;bottom:calc(52% + 50px)}
+  .plan-tools{left:50%!important;right:auto!important;top:auto!important;bottom:calc(52% + 8px)!important;transform:translateX(-50%);flex-direction:row!important}
+  #planPanel{max-height:52%}
+  #planPanel p.d{display:none}
+  #planPanel h2{font-size:1.75rem;margin:4px 0 0}
+  .pp-stats{margin:10px 0}
+  .pp-stats div{padding:8px 0 8px 10px}
+  .hs .dot{width:16px;height:16px}.hs .dot::after{width:7px;height:7px}
+  .hs .lab{left:22px;font-size:.68rem;padding:5px 8px}
+  .xp-panel{box-shadow:0 -18px 40px -20px rgba(8,17,31,.45)}
+  .xp-panel::before{content:"";display:block;width:42px;height:4px;border-radius:4px;background:rgba(27,42,68,.18);margin:-6px auto 12px}
+  #floorPanel p.d{font-size:.8rem}
+  .xp-hint{max-width:calc(100% - 32px)}
+  .room-cap p{font-size:.85rem}
+  .room-cap small{font-size:.58rem;letter-spacing:.1em}
+}
+@media (max-width:370px){
+  .xp-intro h1{font-size:2.2rem}
+  .home b{font-size:1.12rem}
+  .xp-crumbs{font-size:.56rem}
+}
+/* phones held sideways */
+@media (max-height:520px) and (orientation:landscape){
+  .xp{--hdr:62px;--sr:84px;height:100svh;min-height:0}
+  .xp-intro{top:58%;width:300px}
+  .xp-intro h1{font-size:2.6rem;margin:6px 0 8px}
+  .xp-intro p,.xp-facts,.xp-scroll,.xp-index{display:none}
+  .xp-intro .acts{margin-top:10px}
+  .xp-intro .xbtn{padding:9px 14px;font-size:.76rem}
+  .xp-hint{bottom:12px}
+  .xp-mode{bottom:12px}
+  .xp-crumbs{top:60px}
+  .xp-panel{top:60px;bottom:10px;width:300px;padding:16px 18px;border-radius:16px}
+  .xp-panel h2{font-size:1.6rem}
+  .fp-num b{font-size:2.6rem}
+  #planPanel p.d,#floorPanel p.d{display:none}
+  .plan-stage{right:calc(var(--sr) + 310px)!important;top:56px}
+  .plan-tools{bottom:10px}
+  .room-cap{bottom:16px}.room-cap h3{font-size:2rem}.room-cap small{display:none}
+  .room-nav{bottom:16px}
+  .xp-tip{display:none}
+}
+
+@media (max-width:760px){
+  .xp.day .xp-vig{background:linear-gradient(180deg,rgba(8,17,31,.42) 0,rgba(8,17,31,0) 64px,transparent 86%,rgba(245,242,235,.35) 100%)}
+  .xp.day .xp-bg::after{background:linear-gradient(180deg,rgba(27,42,68,.25) 0,rgba(255,255,255,.35) 12%,rgba(245,242,235,.2) 60%,rgba(245,242,235,.5) 100%)}
+  .xp-plan .plan-stage{top:92px;bottom:calc(42% + 46px)}
+  .plan-tools{bottom:calc(42% + 6px)!important}
+  .plan-tools button{white-space:nowrap}
+  #planPanel{max-height:42%}
+  .hs .dot{width:13px;height:13px}.hs .dot::after{width:5px;height:5px}
+}
+@media (max-height:520px) and (orientation:landscape){ .fab{display:none} }
+.xp.day .el-lit{filter:brightness(1.05) sepia(.1) saturate(1.1)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
@@ -409,6 +728,7 @@ footer .brand{color:#fff}
       <div><b>PACIFIC TOWER</b><small>by Pacific Projects</small></div>
     </a>
     <nav class="links">
+      <a href="#top">Residences</a>
       <a href="#overview">Overview</a>
       <a href="#plans">Floor Plans</a>
       <a href="#specs">Specifications</a>
@@ -424,6 +744,7 @@ footer .brand{color:#fff}
 
 <div class="drawer" id="drawer">
   <button class="m-close" id="drawerClose" aria-label="Close menu"><svg><use href="#i-x"/></svg></button>
+  <a href="#top">Residences</a>
   <a href="#overview">Overview</a>
   <a href="#plans">Floor Plans</a>
   <a href="#specs">Specifications</a>
@@ -431,34 +752,62 @@ footer .brand{color:#fff}
   <a href="#contact">Contact</a>
 </div>
 
-<!-- ===== HERO ===== -->
-<section class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <svg class="hero-sun reveal-up" viewBox="0 0 120 34" aria-hidden="true"><g stroke="#d8b983" stroke-width="1"><path d="M60 34V2M60 34 44 4M60 34 76 4M60 34 30 9M60 34 90 9M60 34 18 16M60 34 102 16M60 34 9 25M60 34 111 25M60 34 52 2M60 34 68 2M60 34 37 6M60 34 83 6M60 34 24 12M60 34 96 12"/></g></svg>
-      <div class="eyebrow reveal-up" style="animation-delay:.1s">A project by Pacific Projects</div>
-      <h1 class="reveal-up" style="animation-delay:.2s"><span>Pacific</span><span>Tower</span></h1>
-      <p class="tag reveal-up" style="animation-delay:.3s">Premium 3 BHK residences and a full-floor 4 BHK option on Shantinagar Road, Nagpur — thoughtfully planned, quietly elegant.</p>
-      <div class="hero-actions reveal-up" style="animation-delay:.4s">
-        <a href="#plans" class="btn btn-gold">View Floor Plans</a>
-        <a href="#" class="btn btn-wa js-wa" data-msg="Hi, I'm interested in Pacific Tower. Please share price and availability."><svg><use href="#i-wa"/></svg>WhatsApp</a>
-        <a href="tel:+919765189110" class="btn btn-ghost"><svg><use href="#i-phone"/></svg>Call Now</a>
-      </div>
-      <div class="hero-facts reveal-up" style="animation-delay:.5s">
-        <div><b>G+6</b><span>Floors</span></div>
-        <div><b>3 &amp; 4</b><span>BHK homes</span></div>
-        <div><b>960</b><span>Sq ft carpet (up to)</span></div>
-      </div>
+<!-- ===== IMMERSIVE EXPERIENCE ===== -->
+<section class="xp day" id="top" data-scene="tower" aria-label="Explore Pacific Tower">
+  <div class="xp-bg"></div>
+  <div class="xp-world" id="world">
+    <img class="layer el-base" src="assets/elevation.jpg" alt="Pacific Tower front elevation">
+    <div class="layer el-tint"></div>
+    <svg class="layer el-glow" id="glow" viewBox="0 0 788 1116" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <img class="layer el-lit" id="elLit" src="assets/elevation.jpg" alt="">
+    <svg class="el-hit" id="hit" viewBox="0 0 788 1116" preserveAspectRatio="none"></svg>
+    <div id="utags"></div>
+  </div>
+  <div class="xp-vig"></div>
+
+  <!-- tower scene -->
+  <div class="xp-intro ui tower-ui">
+    <div class="xp-eyebrow">Shantinagar Road · Nagpur</div>
+    <h1><span>Pacific</span><span>Tower</span></h1>
+    <p>Premium 3 BHK residences and a full-floor 4 BHK option. Explore every floor — and step inside every room.</p>
+    <div class="acts">
+      <button class="xbtn gold" id="xpStart">Explore residences</button>
+      <a class="xbtn wa js-wa" href="#" data-msg="Hi, I'm interested in Pacific Tower. Please share price and availability."><svg><use href="#i-wa"/></svg>WhatsApp</a>
+      <a class="xbtn line" href="tel:+919765189110"><svg><use href="#i-phone"/></svg>Call</a>
     </div>
-    <div class="hero-visual reveal-up" style="animation-delay:.25s">
-      <div class="hero-ring"></div>
-      <div class="hero-arch"><img src="assets/tower-angle-3.jpg" alt="Pacific Tower elevation"></div>
-      <div class="hero-pill">Bookings open</div>
-      <div class="hero-card"><img src="assets/logo.png" alt=""><div><b>Shantinagar</b><span>24 m wide road · Nagpur</span></div></div>
+    <div class="xp-facts"><div><b>G+6</b><span>Floors</span></div><div><b>2</b><span>Homes / floor</span></div><div><b>960</b><span>Sq ft carpet</span></div></div>
+  </div>
+  <div class="xp-index ui tower-ui" id="fIndex"></div>
+  <div class="xp-hint glass ui tower-ui"><i></i><span id="hintTxt">Hover a floor · click to step inside</span></div>
+  <div class="xp-scroll ui tower-ui">Scroll</div>
+  <div class="xp-mode glass ui tower-ui" id="xpMode">
+    <button data-m="dusk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Dusk</button>
+    <button class="on" data-m="day"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Day</button>
+  </div>
+  <div class="xp-tip glass" id="xpTip"></div>
+  <nav class="xp-crumbs glass" id="crumbs" aria-label="You are here"></nav>
+
+  <!-- floor scene -->
+  <aside class="xp-panel glass" id="floorPanel"></aside>
+
+  <!-- plan scene -->
+  <div class="xp-plan" id="planScene">
+    <div class="plan-stage" id="planStage"><div class="plan3d" id="plan3d"></div></div>
+    <div class="plan-tools glass" id="planTools">
+      <button class="on" data-v="3d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg>3D</button>
+      <button data-v="top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 12h9M13 4v16"/></svg>Top</button>
+      <button data-v="zoom"><svg><use href="#i-zoom"/></svg>Full plan</button>
     </div>
+    <aside class="xp-panel glass tall" id="planPanel"></aside>
+  </div>
+
+  <!-- room scene -->
+  <div class="xp-room" id="roomScene">
+    <img class="rimg" id="roomImg" alt="">
+    <div class="room-cap" id="roomCap"></div>
+    <div class="room-nav" id="roomNav"></div>
   </div>
 </section>
-
 
 <!-- ===== OVERVIEW ===== -->
 <section class="overview" id="overview">
@@ -683,7 +1032,7 @@ bindWa();
 
 /* Nav */
 const nav = $("#nav");
-const onScroll = () => nav.classList.toggle("solid", scrollY > 60);
+const onScroll = () => nav.classList.toggle("solid", scrollY > 60 || ["plan","floor"].includes(document.querySelector("#top")?.dataset.scene));
 addEventListener("scroll", onScroll, {passive:true}); onScroll();
 $("#burger").onclick = () => $("#drawer").classList.add("open");
 $("#drawerClose").onclick = () => $("#drawer").classList.remove("open");
@@ -802,6 +1151,318 @@ $("#enqForm").addEventListener("submit", e => {
   const msg = `Hi, I'm ${$("#fName").value.trim()}${$("#fPhone").value.trim()?` (${$("#fPhone").value.trim()})`:""}.\nInterested in: ${sel.value} at Pacific Tower.${$("#fMsg").value.trim()?`\n${$("#fMsg").value.trim()}`:""}`;
   window.open(waLink(msg), "_blank", "noopener");
 });
+</script>
+<script>
+/* =====================================================================
+   IMMERSIVE EXPERIENCE — tower → floor → 3D plan → room
+   Edit HOMES below to change rooms, sizes and photos.
+   ===================================================================== */
+(() => {
+const PH = { living:"assets/room-living.jpg", bedroom:"assets/room-bedroom.jpg", kitchen:"assets/room-kitchen.jpg",
+             bath:"assets/room-bath.jpg", parking:"assets/room-parking.jpg", lobby:"assets/room-lobby.jpg" };
+/* x / y = hotspot position on the plan image, in % ; ph = photo shown when clicked */
+const HOMES = {
+  A:{ key:"A", tag:"3 BHK · Type A", name:"Type A Residence", img:"assets/p3a.webp", w:714, h:1500, rz:-58,
+      carpet:948.42, plinth:1078.23, stats:[["3","Bedrooms"],["3","Baths"],["948","Sq ft carpet"]],
+      desc:"Living room with balcony, a separate dining space and a kitchen with utility — three bedrooms, master with attached bath.",
+      rooms:[
+        {n:"Living Room",s:"14'9\" × 11'0\"",x:58.5,y:35.4,ph:"living"},
+        {n:"Master Bedroom",s:"14'3\" × 11'6\"",x:58.5,y:15.6,ph:"bedroom"},
+        {n:"Kitchen",s:"8'0\" × 8'0\"",x:60,y:53.1,ph:"kitchen"},
+        {n:"Dining",s:"10'3\" × 12'2\"",x:16.9,y:54.2},
+        {n:"Bedroom 2",s:"10'3\" × 13'4\"",x:24.6,y:84.4,ph:"bedroom"},
+        {n:"Bedroom 3",s:"12'6\" × 10'1\"",x:75.4,y:86.5,ph:"bedroom"},
+        {n:"Bathroom",s:"4'1\" × 8'0\"",x:24.6,y:11.5,ph:"bath"},
+        {n:"Balcony",s:"4'0\" × 10'9\"",x:87.7,y:35.4},
+        {n:"Utility",s:"4'6\" × 8'0\"",x:87.7,y:52.1}]},
+  B:{ key:"B", tag:"3 BHK · Type B", name:"Type B Residence", img:"assets/p3b.webp", w:736, h:1500, rz:-58,
+      carpet:960.36, plinth:1094.38, stats:[["3","Bedrooms"],["3","Baths"],["960","Sq ft carpet"]],
+      desc:"Living room with balcony, open dining and a long kitchen with utility — three bedrooms, master with attached bath.",
+      rooms:[
+        {n:"Living Room",s:"14'9\" × 11'0\"",x:44.8,y:36.5,ph:"living"},
+        {n:"Master Bedroom",s:"14'3\" × 11'6\"",x:32.8,y:17.7,ph:"bedroom"},
+        {n:"Kitchen",s:"8'0\" × 10'9\"",x:80.6,y:79.2,ph:"kitchen"},
+        {n:"Dining",s:"11'6\" × 11'0\"",x:68.7,y:61.5},
+        {n:"Bedroom 2",s:"11'3\" × 11'0\"",x:28.4,y:62.5,ph:"bedroom"},
+        {n:"Bedroom 3",s:"10'6\" × 10'6\"",x:23.9,y:88.5,ph:"bedroom"},
+        {n:"Bathroom",s:"4'1\" × 8'0\"",x:71.6,y:13.5,ph:"bath"},
+        {n:"Balcony",s:"4'0\" × 10'9\"",x:14.9,y:37.5},
+        {n:"Utility",s:"8'0\" × 4'6\"",x:80.6,y:91.7}]},
+  F:{ key:"F", tag:"4 BHK · Full floor", name:"Full-Floor Residence", img:"assets/p4.webp", w:1209, h:1300, rz:-40,
+      stats:[["4","Bedrooms"],["1","Study"],["Full","Floor"]],
+      desc:"The whole floor as one home — drawing room, dining-cum-living, four bedrooms, a study and a store.",
+      rooms:[
+        {n:"Drawing Room",s:"13'0\" × 22'2\"",x:25.7,y:46,ph:"living"},
+        {n:"Master Bedroom",s:"14'3\" × 23'0\"",x:77.8,y:15.9,ph:"bedroom"},
+        {n:"Dining cum Living",s:"15'0\" × 12'2\"",x:46.5,y:63.7,ph:"living"},
+        {n:"Kitchen",s:"10'3\" × 13'6\"",x:58.3,y:81.4,ph:"kitchen"},
+        {n:"Bedroom 2",s:"14'3\" × 11'6\"",x:17.9,y:10.6,ph:"bedroom"},
+        {n:"Bedroom 3",s:"10'6\" × 14'9\"",x:11.3,y:83.2,ph:"bedroom"},
+        {n:"Bedroom 4",s:"12'6\" × 14'6\"",x:79.1,y:86.7,ph:"bedroom"},
+        {n:"Study",s:"8'2\" × 8'0\"",x:76.5,y:54.9},
+        {n:"Store",s:"8'0\" × 9'0\"",x:41.3,y:77.9},
+        {n:"Balcony",s:"6'0\" × 22'0\"",x:8.7,y:37.2}]}
+};
+const GROUND = [{n:"Stilt Parking",s:"Covered ground-floor parking for residents",ph:"parking"},
+                {n:"Lift Lobby",s:"Entrance lobby with Kone / Johnson or equivalent lift",ph:"lobby"}];
+
+/* tower geometry (pixels on assets/elevation.jpg, 788 × 1116) */
+const IW=788, IH=1116, BX1=140, BX2=672, SPLIT=321, CX=406;
+const BANDS={6:[136,260],5:[260,385],4:[385,510],3:[510,635],2:[635,760],1:[760,893],0:[893,996]};
+const UNITS={A:[BX1,SPLIT],B:[SPLIT,BX2]};
+
+const xp=$("#top"), world=$("#world"), hit=$("#hit"), lit=$("#elLit"), tip=$("#xpTip");
+const NS="http://www.w3.org/2000/svg";
+const pad=n=>n===0?"G":String(n).padStart(2,"0");
+const ico=id=>`<svg><use href="#${id}"/></svg>`;
+const arrowR=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+const cam=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`;
+const S={scene:"tower", floor:4, home:"A", room:0, rooms:null, view:"3d"};
+const isMob=()=>innerWidth<=760;
+const mk=(tag,attrs)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e;};
+
+/* ---------- build tower overlays ---------- */
+// window glows (dusk)
+const glow=$("#glow"); const defs=mk("defs",{});
+defs.innerHTML=`<linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7bd"/><stop offset=".55" stop-color="#ffc277"/><stop offset="1" stop-color="#ff9e45"/></linearGradient><filter id="wb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"/></filter>`;
+glow.appendChild(defs);
+const WINS=[[201,51,66,55],[459,41,65,65],[579,53,35,70]];
+let seed=7; const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+for(let f=1;f<=6;f++) WINS.forEach(([x,dy,w,h])=>{ if(rnd()<.55){ const r=mk("rect",{x,y:BANDS[f][0]+dy,width:w,height:h,rx:2,fill:"url(#wg)",filter:"url(#wb)",opacity:(.34+rnd()*.26).toFixed(2)}); r.style.animationDelay=(rnd()*7).toFixed(1)+"s"; glow.appendChild(r);} });
+// dimmers + floor bands + unit bands
+const dimT=mk("rect",{class:"dim",x:0,y:0,width:IW,height:0}), dimB=mk("rect",{class:"dim",x:0,y:IH,width:IW,height:0});
+hit.append(dimT,dimB);
+const fline=mk("rect",{class:"fline",x:BX1,y:0,width:BX2-BX1,height:0,rx:4}); hit.appendChild(fline);
+for(const f of [6,5,4,3,2,1,0]){
+  const [y1,y2]=BANDS[f];
+  const r=mk("rect",{class:"fband",x:BX1-20,y:y1,width:BX2-BX1+40,height:y2-y1,"data-f":f,tabindex:0,role:"button","aria-label":f?`Floor ${f}`:"Ground floor"});
+  hit.appendChild(r);
+}
+const ulines={};
+for(const u of ["A","B"]){
+  ulines[u]=mk("rect",{class:"uline",x:UNITS[u][0]+3,y:0,width:UNITS[u][1]-UNITS[u][0]-6,height:0,rx:4}); hit.appendChild(ulines[u]);
+  const r=mk("rect",{class:"uband","data-u":u,x:UNITS[u][0],y:0,width:UNITS[u][1]-UNITS[u][0],height:0,role:"button","aria-label":`3 BHK Type ${u}`});
+  hit.appendChild(r);
+}
+const utags=$("#utags");
+utags.innerHTML=["A","B"].map(u=>`<div class="utag" data-u="${u}"><span>3 BHK · Type ${u}<b>${HOMES[u].stats[2][0]} sq ft</b></span></div>`).join("");
+
+// floor index
+$("#fIndex").innerHTML=`<div class="lbl">Select floor</div>`+[6,5,4,3,2,1,0].map(f=>`<button data-f="${f}"><i></i><b>${pad(f)}</b>${f?"Floor":"Ground"}</button>`).join("");
+
+/* ---------- camera ---------- */
+let K=1;
+function setCam(k,ox,oy,instant){
+  world.classList.toggle("instant",!!instant);
+  world.style.transform=`translate(${ox}px,${oy}px) scale(${k})`;
+  world.style.setProperty("--k",k); K=k;
+  if(instant) requestAnimationFrame(()=>world.classList.remove("instant"));
+}
+function camTower(i){ const W=xp.clientWidth,H=xp.clientHeight;
+  if(isMob()){ const k=Math.min((H-200)/(IH-130),W/640); setCam(k,W/2-k*CX,H-k*IH+6,i); }
+  else { const k=H/IH; setCam(k,W/2-k*CX,0,i); } }
+function camFloor(f,i){ const W=xp.clientWidth,H=xp.clientHeight,[y1,y2]=BANDS[f],cy=(y1+y2)/2;
+  if(isMob()){ const k=W/570; setCam(k,W/2-k*CX,H*.34-k*cy,i); }
+  else { const pw=$("#floorPanel").offsetWidth+70; const k=Math.min((W-pw-140)/(BX2-BX1),H*.34/(y2-y1),H/IH*1.7); setCam(k,(W-pw)/2-k*CX,H/2+20-k*cy,i); } }
+function camUnit(f,u){ const W=xp.clientWidth,H=xp.clientHeight,[y1,y2]=BANDS[f],cy=(y1+y2)/2;
+  const [x1,x2]=u==="F"?[BX1,BX2]:UNITS[u]; const k=Math.min(W*.9/(x2-x1),H*.8/(y2-y1)); setCam(k,W/2-k*(x1+x2)/2,H/2-k*cy); }
+function recam(){ ({tower:()=>camTower(1),floor:()=>camFloor(S.floor,1)})[S.scene]?.(); if(S.scene==="plan") fitPlan(); }
+addEventListener("resize",recam);
+
+/* ---------- light a band ---------- */
+function light(y1,y2,x1=BX1,x2=BX2){ lit.style.clipPath=`inset(${y1/IH*100}% ${(IW-x2)/IW*100}% ${(IH-y2)/IH*100}% ${x1/IW*100}%)`; }
+function unlight(){ lit.style.clipPath="inset(100% 0 0 0)"; }
+function outline(f){ if(f==null){fline.classList.remove("on");return;} const [y1,y2]=BANDS[f]; fline.setAttribute("y",y1+2); fline.setAttribute("height",y2-y1-4); fline.classList.add("on"); }
+
+/* ---------- hover on tower ---------- */
+function tipHTML(f){
+  if(f===0) return `<div class="tf"><small>LEVEL</small><b>G</b></div><div class="tb"><b>Stilt Parking &amp; Lobby</b><span>Covered parking · lift lobby · CCTV</span><em>Click to look inside</em></div>`;
+  return `<div class="tf"><small>FLOOR</small><b>${pad(f)}</b></div><div class="tb"><b>3 BHK Residences</b><span>2 homes · 948 – 960 sq ft carpet</span><span>or one full-floor 4 BHK</span><em>Bookings open · click to explore</em></div>`; }
+let hovF=null;
+function hoverFloor(f,e){
+  if(S.scene!=="tower") return;
+  if(f==null){ hovF=null; unlight(); outline(null); tip.classList.remove("on"); $$("#fIndex button").forEach(b=>b.classList.remove("on")); return; }
+  if(hovF!==f){ hovF=f; light(...BANDS[f]); outline(f); tip.innerHTML=tipHTML(f); $$("#fIndex button").forEach(b=>b.classList.toggle("on",+b.dataset.f===f)); }
+  const r=xp.getBoundingClientRect(); let x,y;
+  if(e&&e.clientX!=null){ x=e.clientX-r.left; y=e.clientY-r.top; }
+  else { const [y1,y2]=BANDS[f]; const wr=world.getBoundingClientRect(); x=wr.left-r.left+BX2*K; y=wr.top-r.top+(y1+y2)/2*K; }
+  if(x+300>r.width) x-=340; tip.style.left=x+"px"; tip.style.top=y+"px"; tip.classList.add("on");
+}
+hit.addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse")return; const t=e.target.closest(".fband"); hoverFloor(t?+t.dataset.f:null,e); });
+hit.addEventListener("pointerleave",()=>hoverFloor(null));
+hit.addEventListener("click",e=>{ const t=e.target.closest(".fband,.uband"); if(!t) return;
+  if(t.classList.contains("fband")) { tip.classList.remove("on"); +t.dataset.f===0 ? goGround() : goFloor(+t.dataset.f); }
+  else goPlan(t.dataset.u); });
+hit.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&e.target.matches(".fband")){ e.preventDefault(); e.target.dispatchEvent(new MouseEvent("click",{bubbles:true})); }});
+$("#fIndex").addEventListener("mouseover",e=>{ const b=e.target.closest("button"); if(b) hoverFloor(+b.dataset.f); });
+$("#fIndex").addEventListener("mouseleave",()=>hoverFloor(null));
+$("#fIndex").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; tip.classList.remove("on"); +b.dataset.f===0?goGround():goFloor(+b.dataset.f); });
+$("#xpStart").onclick=()=>goFloor(4);
+
+/* unit hover in floor scene */
+hit.addEventListener("pointerover",e=>{ const t=e.target.closest(".uband"); if(t&&S.scene==="floor") hoverUnit(t.dataset.u); });
+hit.addEventListener("pointerout",e=>{ const t=e.target.closest(".uband"); if(t&&S.scene==="floor") hoverUnit(null); });
+function hoverUnit(u){ const [y1,y2]=BANDS[S.floor];
+  ["A","B"].forEach(k=>ulines[k].classList.toggle("on",k===u));
+  $$(".home").forEach(h=>h.classList.toggle("on",h.dataset.u===u));
+  u&&u!=="F" ? light(y1,y2,...UNITS[u]) : light(y1,y2); }
+
+/* ---------- crumbs ---------- */
+function crumbs(){ const c=[["Tower",goTower]];
+  if(S.scene!=="tower"){ if(S.floor===0) c.push(["Ground",goGround]); else c.push([`Floor ${pad(S.floor)}`,()=>goFloor(S.floor)]); }
+  if(S.scene==="plan"||(S.scene==="room"&&S.floor!==0)) c.push([HOMES[S.home].key==="F"?"4 BHK":"Type "+S.home,()=>goPlan(S.home)]);
+  if(S.scene==="room") c.push([S.rooms[S.room].n,()=>{}]);
+  const nav=$("#crumbs"); nav.innerHTML=c.map((x,i)=>`${i?"<em>/</em>":""}<button data-i="${i}">${x[0]}</button>`).join("");
+  nav.querySelectorAll("button").forEach(b=>b.onclick=c[+b.dataset.i][1]); }
+
+/* ---------- scenes ---------- */
+function setScene(s){ S.scene=s; xp.dataset.scene=s; crumbs(); dispatchEvent(new Event("scroll")); }
+function goTower(){ setScene("tower"); $("#floorPanel").classList.remove("show"); $("#planPanel").classList.remove("show");
+  unlight(); outline(null); dim(null); hoverUnit&&["A","B"].forEach(k=>ulines[k].classList.remove("on")); camTower(); }
+function dim(f){ if(f==null){ dimT.setAttribute("height",0); dimB.setAttribute("y",IH); dimB.setAttribute("height",0); return; }
+  const [y1,y2]=BANDS[f]; dimT.setAttribute("height",y1); dimB.setAttribute("y",y2); dimB.setAttribute("height",IH-y2); }
+function goFloor(f){
+  S.floor=f; const from=S.scene; setScene("floor"); $("#planPanel").classList.remove("show");
+  const [y1,y2]=BANDS[f]; dim(f); outline(null); light(y1,y2);
+  ["A","B"].forEach(u=>{ ulines[u].setAttribute("y",y1+3); ulines[u].setAttribute("height",y2-y1-6); ulines[u].classList.remove("on"); });
+  $$(".uband").forEach(r=>{ r.setAttribute("y",y1); r.setAttribute("height",y2-y1); r.classList.add("cur"); });
+  $$(".utag").forEach(t=>{ const [x1,x2]=UNITS[t.dataset.u]; t.style.left=(x1+x2)/2+"px"; t.style.top=(y1+12)+"px"; t.classList.add("cur"); });
+  renderFloorPanel(f); $("#floorPanel").classList.add("show");
+  requestAnimationFrame(()=>camFloor(f, from==="plan"||from==="room"?false:false));
+}
+function renderFloorPanel(f){
+  const P=$("#floorPanel");
+  const home=u=>{ const H=HOMES[u]; return `<button class="home" data-u="${u}"><span class="th" style="background-image:url(${H.img})"></span><span><em>${H.tag}</em><b>${H.name}</b><span>${u==="F"?"Whole floor · 4 bed · study · store":`${H.stats[2][0]} sq ft carpet · 3 bed · 3 bath`}</span></span>${arrowR}</button>`; };
+  P.innerHTML=`<div class="fp-head"><div class="fp-num"><small>FLOOR</small><b>${pad(f)}</b></div>
+      <div class="fp-arrows"><button data-d="1" ${f>=6?"disabled":""} aria-label="Floor above"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button><button data-d="-1" ${f<=1?"disabled":""} aria-label="Floor below"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button></div></div>
+    <p class="d" style="margin-top:10px">Two 3 BHK residences share this floor, with the lift lobby between them. Choose a home to step inside.</p>
+    <div class="homes">${home("A")}${home("B")}</div>
+    <div class="xp-eyebrow" style="margin:4px 0 8px">Prefer the whole floor?</div>
+    <div class="homes" style="margin-top:0">${home("F")}</div>
+    <div class="p-acts"><a class="xbtn wa sm wide" target="_blank" rel="noopener" href="${waLink(`Hi, I'm interested in a home on Floor ${f} of Pacific Tower. Please share price and availability.`)}">${ico("i-wa")}Ask about Floor ${pad(f)}</a></div>
+    <button class="p-back" data-back>${ico("i-left")}Back to tower</button>`;
+  P.querySelectorAll(".home").forEach(b=>{ b.onclick=()=>goPlan(b.dataset.u); b.onmouseenter=()=>hoverUnit(b.dataset.u); b.onmouseleave=()=>hoverUnit(null); });
+  P.querySelectorAll(".fp-arrows button").forEach(b=>b.onclick=()=>goFloor(S.floor+ +b.dataset.d));
+  P.querySelector("[data-back]").onclick=goTower;
+}
+function goGround(){ S.floor=0; S.rooms=GROUND; camUnit(0,"F"); light(...BANDS[0]); setTimeout(()=>goRoom(0),380); }
+
+/* ---------- plan scene ---------- */
+const plan3d=$("#plan3d");
+function goPlan(u){
+  const fromFloor=S.scene==="floor"; S.home=u; if(S.floor===0) S.floor=4;
+  $("#floorPanel").classList.remove("show");
+  if(fromFloor){ camUnit(S.floor,u); setTimeout(()=>showPlan(),430); } else showPlan();
+}
+function buildPlan(H){
+  const layers=16; let html=`<div class="shadow"></div>`;
+  for(let i=layers;i>=1;i--){ const t=i/layers; const c=`rgb(${Math.round(236-t*80)},${Math.round(229-t*80)},${Math.round(216-t*82)})`;
+    html+=`<div class="slab" style="background:${c};-webkit-mask-image:url(${H.img});mask-image:url(${H.img});transform:translateZ(${-i*1.9}px)"></div>`; }
+  html+=`<img class="pimg" src="${H.img}" alt="${H.tag} floor plan">`;
+  html+=H.rooms.map((r,i)=>`<div class="hs ${r.ph?"ph":""}" data-i="${i}" style="left:${r.x}%;top:${r.y}%"><button aria-label="${r.n}"><span class="dot"></span><span class="lab">${r.n}<small>${r.s}${r.ph?" · view room":""}</small></span></button></div>`).join("");
+  plan3d.innerHTML=html;
+  plan3d.querySelectorAll(".hs").forEach(h=>{ const i=+h.dataset.i;
+    h.querySelector("button").onclick=e=>{ e.stopPropagation(); roomPick(i); };
+    h.onmouseenter=()=>markRoom(i,true); h.onmouseleave=()=>markRoom(i,false); });
+}
+function markRoom(i,on){ plan3d.querySelectorAll(".hs").forEach(h=>h.classList.toggle("on",on&&+h.dataset.i===i));
+  $$("#planPanel .pp-rooms button").forEach(b=>b.classList.toggle("on",on&&+b.dataset.i===i)); }
+let pinned=null;
+function roomPick(i){ const H=HOMES[S.home], r=H.rooms[i];
+  if(r.ph){ S.rooms=H.rooms.filter(x=>x.ph); goRoom(S.rooms.indexOf(r)); }
+  else { pinned=i; markRoom(i,true); clearTimeout(roomPick.t); roomPick.t=setTimeout(()=>{ if(pinned===i) markRoom(i,false); },2600); } }
+function showPlan(){
+  const H=HOMES[S.home]; const f=S.floor;
+  plan3d.classList.remove("ready"); buildPlan(H); setView(S.view,true); fitPlan();
+  setScene("plan"); requestAnimationFrame(()=>requestAnimationFrame(()=>plan3d.classList.add("ready")));
+  const P=$("#planPanel");
+  P.innerHTML=`<div class="xp-eyebrow">Floor ${pad(f)} · ${H.tag}</div>
+    <h2>${H.name}</h2>
+    <p class="d">${H.desc}</p>
+    <div class="pp-stats">${H.stats.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</div>
+    ${H.plinth?`<div class="pp-legend" style="margin-bottom:6px"><span style="color:rgba(255,255,255,.7);letter-spacing:.08em">Carpet ${fmt(H.carpet)} sq ft · Plinth ${fmt(H.plinth)} sq ft</span></div>`:""}
+    <div class="p-acts" style="margin:0 0 18px">
+      <a class="xbtn wa sm wide" target="_blank" rel="noopener" href="${waLink(`Hi, I'm interested in the ${H.tag} home (${H.name}) on Floor ${f} at Pacific Tower. Please share price and availability.`)}">${ico("i-wa")}Enquire on WhatsApp</a>
+      <a class="xbtn white sm" href="tel:+919765189110">${ico("i-phone")}Call</a>
+      <button class="xbtn line sm" data-full>${ico("i-zoom")}Full plan</button>
+    </div>
+    <div class="pp-legend"><span><i></i>Tap to view room</span><span><i></i>Room size</span></div>
+    <ul class="pp-rooms">${H.rooms.map((r,i)=>`<li><button data-i="${i}" class="${r.ph?"ph":""}"><i></i><span>${r.n}</span><small>${r.s}</small>${r.ph?cam:""}</button></li>`).join("")}</ul>
+
+    <button class="p-back" data-back>${ico("i-left")}Back to Floor ${pad(f)}</button>`;
+  P.querySelectorAll(".pp-rooms button").forEach(b=>{ const i=+b.dataset.i; b.onclick=()=>roomPick(i); b.onmouseenter=()=>markRoom(i,true); b.onmouseleave=()=>markRoom(i,false); });
+  P.querySelector("[data-back]").onclick=()=>goFloor(S.floor);
+  P.querySelector("[data-full]").onclick=fullPlan;
+  setTimeout(()=>P.classList.add("show"),60);
+}
+function fullPlan(){ openPlan({A:"A",B:"B",F:"bhk4"}[S.home]); }
+function fitPlan(){
+  const H=HOMES[S.home], st=$("#planStage"), sw=st.clientWidth, sh=st.clientHeight;
+  const top=S.view==="top";
+  // base element size: fit the flat (top-down) plan into the stage
+  const fitTop=Math.min(sw*.86/H.w, sh*.84/H.h);
+  plan3d.style.width=H.w*fitTop+"px"; plan3d.style.height=H.h*fitTop+"px";
+  // in 3D the long side is laid diagonally, so it can grow
+  const grow = H.key==="F" ? (isMob()?1.02:.88) : (isMob()?1.3:1.1);
+  plan3d.style.setProperty("--ps", top?1:grow);
+}
+function setView(v,quiet){
+  if(v==="zoom"){ fullPlan(); return; }
+  S.view=v; $$("#planTools button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  const H=HOMES[S.home];
+  plan3d.style.setProperty("--rx", v==="top"?"0deg":"54deg");
+  plan3d.style.setProperty("--rz", v==="top"?"0deg":H.rz+"deg");
+  if(!quiet) fitPlan();
+}
+$("#planTools").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) setView(b.dataset.v); });
+// subtle parallax tilt following the pointer
+$("#planScene").addEventListener("pointermove",e=>{ if(e.pointerType!=="mouse"||S.view!=="3d") return;
+  const r=$("#planStage").getBoundingClientRect(); const dx=(e.clientX-r.left)/r.width-.5, dy=(e.clientY-r.top)/r.height-.5;
+  plan3d.style.setProperty("--az",(dx*7).toFixed(2)+"deg"); plan3d.style.setProperty("--ax",(-dy*6).toFixed(2)+"deg"); });
+$("#planScene").addEventListener("pointerleave",()=>{ plan3d.style.setProperty("--az","0deg"); plan3d.style.setProperty("--ax","0deg"); });
+
+/* ---------- room scene ---------- */
+const rimg=$("#roomImg");
+function goRoom(i){
+  S.room=(i+S.rooms.length)%S.rooms.length; const r=S.rooms[S.room], g=S.floor===0;
+  rimg.classList.remove("go"); rimg.style.opacity=0;
+  const src=PH[r.ph]; const im=new Image(); im.onload=()=>{ rimg.src=src; rimg.alt=r.n; void rimg.offsetWidth; rimg.style.opacity=1; rimg.classList.add("go"); }; im.src=src;
+  $("#planPanel").classList.remove("show");
+  setScene("room");
+  const H=HOMES[S.home];
+  $("#roomCap").innerHTML=`<span class="xp-eyebrow">${g?"Ground floor":`Floor ${pad(S.floor)} · ${H.tag}`}</span><h3>${r.n}</h3><p>${r.s}</p><small>Artistic impression · actual finishes may vary</small>`;
+  const n=S.rooms.length;
+  $("#roomNav").innerHTML=`<button class="xbtn line sm" data-back>${ico("i-left")}${g?"Back to tower":"Back to plan"}</button>
+    <span style="display:flex;align-items:center;gap:8px">${n>1?`<span class="room-dots">${S.rooms.map((_,k)=>`<i class="${k===S.room?"on":""}"></i>`).join("")}</span><button class="rn" data-p aria-label="Previous room">${ico("i-left")}</button><button class="rn" data-n aria-label="Next room">${ico("i-right")}</button>`:""}
+    <a class="xbtn wa sm" target="_blank" rel="noopener" href="${waLink(g?"Hi, I'd like to visit Pacific Tower.":`Hi, I'm interested in the ${H.tag} home on Floor ${S.floor} at Pacific Tower.`)}">${ico("i-wa")}<span class="hide-s">Enquire</span></a></span>`;
+  $("#roomNav [data-back]").onclick=back;
+  $("#roomNav [data-p]")&&($("#roomNav [data-p]").onclick=()=>goRoom(S.room-1));
+  $("#roomNav [data-n]")&&($("#roomNav [data-n]").onclick=()=>goRoom(S.room+1));
+}
+// swipe between rooms on touch
+let sx=null; $("#roomScene").addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
+$("#roomScene").addEventListener("touchend",e=>{ if(sx==null)return; const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>50) goRoom(S.room+(dx<0?1:-1)); sx=null; });
+
+/* ---------- back / keys / mode ---------- */
+function back(){ if(S.scene==="room") return S.floor===0?goTower():showPlan(); if(S.scene==="plan") return goFloor(S.floor); if(S.scene==="floor") return goTower(); }
+addEventListener("keydown",e=>{
+  if($("#modal").classList.contains("open")) return;
+  const r=xp.getBoundingClientRect(); if(r.bottom<100) return;
+  if(e.key==="Escape") back();
+  if(S.scene==="floor"&&e.key==="ArrowUp"&&S.floor<6){ e.preventDefault(); goFloor(S.floor+1); }
+  if(S.scene==="floor"&&e.key==="ArrowDown"&&S.floor>1){ e.preventDefault(); goFloor(S.floor-1); }
+  if(S.scene==="room"&&e.key==="ArrowRight") goRoom(S.room+1);
+  if(S.scene==="room"&&e.key==="ArrowLeft") goRoom(S.room-1);
+});
+$("#xpMode").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
+  xp.classList.toggle("day",b.dataset.m==="day"); $$("#xpMode button").forEach(x=>x.classList.toggle("on",x===b)); });
+if(matchMedia("(pointer:coarse)").matches) $("#hintTxt").textContent="Tap a floor to step inside";
+
+/* plan cards further down can open the 3D view too */
+window.openPlan3D=(k)=>{ S.home={A:"A",B:"B",bhk4:"F"}[k]||"A"; if(!S.floor) S.floor=4; scrollTo({top:0,behavior:"smooth"}); setTimeout(showPlan,350); };
+
+camTower(true); crumbs();
+})();
 </script>
 </body>
 </html>

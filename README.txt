@@ -6,7 +6,7 @@ the 3D floor-plan "thickness" is skipped by the browser for security reasons —
 How it works (top of the page):
   Tower  -> hover / tap a floor (opens in light Day view; Dusk button for evening)
   Floor  -> pick Type A, Type B or the full-floor 4 BHK
-  Plan   -> 3D floor plan with room hotspots (3D / Top / Full plan)
+  Plan   -> 3D floor plan drops in, then a guided walk-through animation plays (Tour button to replay)
   Room   -> full-screen room photo, swipe or arrows for next room
 
 Quick edits (inside index.html):
